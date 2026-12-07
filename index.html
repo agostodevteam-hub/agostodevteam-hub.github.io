@@ -1,23 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="morning">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Agosto</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("agosto-theme"); } catch (e) {}
+      document.documentElement.setAttribute("data-theme", t === "dusk" ? "dusk" : "morning");
+    })();
+  </script>
+
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Nav: brand sa left, links sa right (class "soon" = coming soon alert muna) -->
+  <div class="sun" aria-hidden="true"></div>
+
   <nav>
     <a class="brand" href="#">Agosto</a>
     <div class="links">
       <a href="#projects">Projects</a>
       <a class="soon" href="developers.html">Developers</a>
+      <a class="cta soon" href="#">Start a project</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dusk mode">&#9790;</button>
     </div>
   </nav>
 
-  <!-- Projects: carousel, si script.js ang naglalagay ng laman kaya walang laman dito -->
   <section id="projects">
     <div class="carousel">
       <button id="prev" aria-label="Previous project">&lt;</button>
@@ -31,7 +46,6 @@
 
   <hr>
 
-  <!-- About: palitan ng totoong logo yung placeholder -->
   <section id="about">
     <div class="logo">Company<br>Logo / Pic</div>
     <div>
@@ -45,38 +59,63 @@
     </div>
   </section>
 
-  <!-- Services: isulat pa yung "Description" sa Desktop at Mobile Apps -->
   <section id="services">
     <h2>Services</h2>
 
-    <div class="service">
-      <div>
-        <h3>Websites</h3>
-        <p>We'll turn your ideas into functional websites that are easy for your visitors to use and to look at.
-          (Prices depend on the scope of the object)
-        </p>
-      </div>
-      <button class="soon" aria-label="See examples">&gt;</button>
-    </div>
+    <div class="services-grid">
 
-    <div class="service">
-      <div>
-        <h3>Desktop Apps</h3>
-        <p>Applications that will make your business more efficient and productive or your personal work easier.
-          (Prices depend on the scope of the object)
-        </p>
-      </div>
-      <button class="soon" aria-label="See examples">&gt;</button>
-    </div>
+      <article class="service">
+        <div class="service-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2"/>
+            <path d="M3 9h18"/>
+            <circle cx="6.5" cy="6.5" r=".6"/>
+          </svg>
+        </div>
+        <div class="service-body">
+          <h3>Websites</h3>
+          <p>We'll turn your ideas into functional websites that are easy for your visitors to use and to look at.</p>
+        </div>
+        <div class="service-foot">
+          <span class="service-note">Price depends on the scope of the project</span>
+          <a class="service-link soon" href="#">See examples <span class="arrow">&rarr;</span></a>
+        </div>
+      </article>
 
-    <div class="service">
-      <div>
-        <h3>Mobile Apps</h3>
-        <p>Applications that you can use on your smartphone or tablet.
-          (Prices depend on the scope of the object)
-        </p>
-      </div>
-      <button class="soon" aria-label="See examples">&gt;</button>
+      <article class="service">
+        <div class="service-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="12" rx="2"/>
+            <path d="M8 20h8M12 16v4"/>
+          </svg>
+        </div>
+        <div class="service-body">
+          <h3>Desktop Apps</h3>
+          <p>Applications that will make your business more efficient and productive or your personal work easier.</p>
+        </div>
+        <div class="service-foot">
+          <span class="service-note">Price depends on the scope of the project</span>
+          <a class="service-link soon" href="#">See examples <span class="arrow">&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="service">
+        <div class="service-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="7" y="2.5" width="10" height="19" rx="2"/>
+            <path d="M11 18.5h2"/>
+          </svg>
+        </div>
+        <div class="service-body">
+          <h3>Mobile Apps</h3>
+          <p>Applications that you can use on your smartphone or tablet.</p>
+        </div>
+        <div class="service-foot">
+          <span class="service-note">Price depends on the scope of the project</span>
+          <a class="service-link soon" href="#">See examples <span class="arrow">&rarr;</span></a>
+        </div>
+      </article>
+
     </div>
   </section>
 
