@@ -244,3 +244,18 @@ window.addEventListener("scroll", function () {
 document.addEventListener("mousemove", function (e) {
   if (e.clientY < NAV_HOVER_ZONE) showNavThenHide();
 });
+
+const stepsList = document.querySelector(".steps");
+if (stepsList && "IntersectionObserver" in window &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  stepsList.classList.add("reveal-ready");
+  const stepObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        stepObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.35 });
+  stepsList.querySelectorAll(".step").forEach(function (s) { stepObserver.observe(s); });
+}
